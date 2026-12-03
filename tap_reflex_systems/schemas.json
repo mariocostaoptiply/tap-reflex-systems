@@ -1,0 +1,1228 @@
+{
+  "assortment": {
+    "type": "object",
+    "properties": {
+      "aantal_in_verp": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "artikel_geblok": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "blok_deb_korting": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bonus": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "btw": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "ean_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "foto_pad": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "garantie_tht": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "geblokkeerd_tot": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "geblokkeerd_van": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "groep": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "inkp": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "lokatie_alfa": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "merk": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam_rek": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam_weeg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "plu_num": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "portie_kg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "produktie_gro": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "soort_verpakk": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "st_gw": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "subgroep": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "tarra": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "tht": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "uvd": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "verkp": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "verpakking": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vers_bevroren": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "voorraad": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrd_auto_inkoop_art": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrd_factor": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrd_inkoop_art": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_1": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_2": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_3": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_5": {
+        "type": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "purchase-assortment": {
+    "type": "object",
+    "properties": {
+      "aantal_op_pal_1": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "aantal_op_pal_2": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "artikel_geblok": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "auto_inkoop": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "bestel_artikel": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "bestel_formule": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "bestel_grootte": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "bonus": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "ean_artikel_code": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "garantie_tht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "geblokkeerd_tot": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "geblokkeerd_van": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "inkoop_prijs": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "inkoop_prijs_old": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverancier": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "leverancier_2": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "leverancier_3": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "levertijd": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "maximum_voorraad": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "merk": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "minimum_voorraad": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "naam_rek": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam_rek_oud": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam_weeg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "plu_num": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "soort_verpak": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "soort_verpakking": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "vaste_voorraad_lok": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "verpakking": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "voorraad": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrd_factor": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "vrd_inkoop_art": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vvd": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "warehouse_m": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "warehouse_p": {
+        "type": [
+          "null",
+          "number"
+        ]
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "suppliers": {
+    "type": "object",
+    "properties": {
+      "adres": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_1": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_2": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_3": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_5": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_6": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bel_tijd_7": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bestelgroep": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bic": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "btw_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "cont_pers": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "cred_num": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "email": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "fax": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "geblokkeerd": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "iban": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "iso_land": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "land": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_1": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_2": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_3": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_5": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_6": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdagen_7": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_1": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_2": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_3": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_5": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_6": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "levertijd_7": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "plaats": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "postc": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "telf": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "website": {
+        "type": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "supplier-article-codes": {
+    "type": "object",
+    "properties": {
+      "artikel": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "artikel_key": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "code": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "cred_plu": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "crediteur": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "crediteur_key": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "ean_code_trade_unit": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "garantie_tht": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "label_nr": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "omschrijving": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "round_purchase_price": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "sales-order-history": {
+    "type": "object",
+    "properties": {
+      "debiteur": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "lever_datum": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_number": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "sales-order-line-history": {
+    "type": "object",
+    "properties": {
+      "artikel_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bedrag": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_number": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "reg_aantal": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "goods-receipt-lines": {
+    "type": "object",
+    "properties": {
+      "aantal": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "artikel_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "bruto_kg": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "btw": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "gewicht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "lokatie_alfa": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "ord_reg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "portie_gewicht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "prijs": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "prijs_old": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "reg_aantal": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "regel_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "sg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "tarra_kg": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "temperatuur": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "goods-receipt-orders": {
+    "type": "object",
+    "properties": {
+      "adres": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "debiteur": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "dock_id": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "edi_order_sent": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "internal_order": {},
+      "lever_datum": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam_ingever": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "plaats": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "postcode": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "referentie": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "stat_post": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "telf": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "stock": {
+    "type": "object",
+    "properties": {
+      "plu_num": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "voorraad": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "warehouse": {
+        "type": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "orders": {
+    "type": "object",
+    "properties": {
+      "debiteur": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "leverdatum": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "referentie": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "status": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "order-lines": {
+    "type": "object",
+    "properties": {
+      "aantal": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "artikel_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "debiteur": {},
+      "gewicht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "leverdatum": {},
+      "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "ord_reg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "order_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "portie_gewicht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "productie_groep": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "reg_aantal": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "regel_nummer": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "sg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "updated_at"
+    ],
+    "additionalProperties": false
+  }
+}

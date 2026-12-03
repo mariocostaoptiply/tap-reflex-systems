@@ -1,0 +1,9 @@
+{
+  "api_url": "https://api.example.invalid/functions/v1/data-api",
+  "api_key": "replace-with-your-key",
+  "page_size": 1000,
+  "dataset_names": {
+    "assortment": "source-assortment",
+    "purchase-assortment": "source-purchase-assortment"
+  }
+}

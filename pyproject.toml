@@ -1,0 +1,33 @@
+[project]
+name = "tap-reflex-systems"
+version = "0.1.0"
+description = "Hotglue Singer SDK tap for a configurable Reflex Systems dataset API"
+authors = [{ name = "Optiply Integrations" }]
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "hotglue-singer-sdk==1.0.38",
+    "backoff>=1.8,<2",
+    "hotglue-etl-exceptions==0.1.0",
+    "isodate==0.7.2",
+    "jsonschema>=3,<5",
+    "requests>=2.25.1,<3",
+]
+
+[project.scripts]
+tap-reflex-systems = "tap_reflex_systems.tap:TapReflexSystems.cli"
+
+[tool.poetry]
+packages = [{ include = "tap_reflex_systems" }]
+include = ["tap_reflex_systems/schemas.json"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8,<9"
+
+[build-system]
+requires = ["poetry-core>=2,<3"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
