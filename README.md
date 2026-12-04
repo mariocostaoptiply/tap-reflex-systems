@@ -66,6 +66,7 @@ Schedule selections according to the configured endpoint's refresh contract. Do 
 - Return an object containing matching `dataset`, integer `offset`/`limit`, `rows`, explicit `nextOffset`, and `importedAt`. `nextOffset: null` terminates; otherwise it must advance and accompany records. Short pages with continuation are followed.
 - `rows` contains schema-compatible objects with timezone-aware `updated_at`. `importedAt` must describe the successful source import and stay constant through a page chain. Refresh metadata is not a business placement/receipt date.
 - Schemas preserve native values and nullability; new fields or incompatible types fail before SDK projection. Update schemas and rediscover when the API changes. Null-only observed fields have no invented future type.
+- `order-lines.prijs` and `order-lines.inkoop_prijs` are nullable JSON numbers; extraction preserves source precision. Rediscover existing catalogs and select the new fields after upgrading.
 - Primary keys remain unset because API-wide uniqueness was not established. No deduplication, deletion reconciliation, joining, unit conversion or Optiply business mapping occurs here.
 
 ## State and reliability
@@ -84,6 +85,6 @@ poetry check --lock
 poetry build --no-ansi
 ```
 
-Tests exercise the real SDK with synthetic records and intercepted HTTP, not SDK stubs or customer requests. `VALIDATION.md` records only checks actually run for this revision. A local test/build is not a deployed Hotglue validation.
+Tests exercise the real SDK with synthetic records and intercepted HTTP, not SDK stubs or customer requests. `VALIDATION.md` records the initial 0.1.0 baseline checks. A local test/build is not a deployed Hotglue validation.
 
 Maintained reference: the inspected `tap-extend` revision `1600ed7bce46c33d4b7c7ecd7b7b8c412e671fbe` supplied the SDK Tap/configuration/discovery approach. Its vendor transport and bookmark compatibility layers were not copied. No additional dependencies were introduced for configurable URLs or aliases.

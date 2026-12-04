@@ -1166,6 +1166,12 @@
           "number"
         ]
       },
+      "inkoop_prijs": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
       "leverdatum": {},
       "naam": {
         "type": [
@@ -1186,6 +1192,12 @@
         ]
       },
       "portie_gewicht": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
+      "prijs": {
         "type": [
           "null",
           "number"

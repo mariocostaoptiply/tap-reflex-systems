@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Accept nullable numeric `prijs` and `inkoop_prijs` on `order-lines` without rounding source prices.
+
 ## 0.1.0
 
 - Extract eleven Reflex Systems-compatible dataset shapes with the Hotglue Singer SDK.

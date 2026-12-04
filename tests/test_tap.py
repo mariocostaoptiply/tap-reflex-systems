@@ -99,9 +99,11 @@ def http(monkeypatch):
     return install
 
 
-def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, capsys):
+@pytest.mark.parametrize("prices", [(3.337, 2.718), (0, 0), (None, None)])
+def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, capsys, prices):
+    source_rows = {**ROWS, "order-lines": {**ROWS["order-lines"], "prijs": prices[0], "inkoop_prijs": prices[1]}}
     calls, _ = http(lambda request, query: response(request, page(request, [
-        {**ROWS[query["dataset"][0]], "updated_at": CURSOR}
+        {**source_rows[query["dataset"][0]], "updated_at": CURSOR}
     ])))
     tap = make_tap(selected=tuple(ROWS))
     tap.sync_all()
@@ -120,6 +122,7 @@ def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, c
     assert records["goods-receipt-lines"]["prijs"] == 14.4
     assert records["order-lines"]["gewicht"] == 1.25
     assert records["order-lines"]["leverdatum"] is None
+    assert (records["order-lines"]["prijs"], records["order-lines"]["inkoop_prijs"]) == prices
     assert all("updated_since" not in query for query in calls)
 
 
@@ -411,17 +414,19 @@ def test_network_timeout_retries_before_emitting_the_complete_page(http, capsys)
     assert [message["record"]["plu_num"] for message in messages(capsys) if message["type"] == "RECORD"] == ["A"]
 
 
-@pytest.mark.parametrize("changes", [
-    {"future_column": "DO-NOT-LOG-BODY"}, {"plu_num": 7}, {"voorraad": "12"},
+@pytest.mark.parametrize("stream, changes", [
+    ("stock", {"future_column": "DO-NOT-LOG-BODY"}),
+    ("stock", {"plu_num": 7}), ("stock", {"voorraad": "12"}),
+    ("order-lines", {"prijs": "3,337"}), ("order-lines", {"inkoop_prijs": "2.718"}),
 ])
-def test_schema_drift_fails_instead_of_silently_dropping_or_casting_values(http, capsys, caplog, changes):
-    http(lambda request, query: response(request, page(request, [{**stock_row("0007"), **changes}])))
-    tap = make_tap()
+def test_schema_drift_fails_instead_of_silently_dropping_or_casting_values(http, capsys, caplog, stream, changes):
+    http(lambda request, query: response(request, page(request, [{**ROWS[stream], "updated_at": CURSOR, **changes}])))
+    tap = make_tap(selected=(stream,))
     with pytest.raises(FatalAPIError) as failure:
         tap.sync_all()
     emitted = messages(capsys)
     assert not [message for message in emitted if message["type"] == "RECORD"]
-    assert committed(tap.state) is None
+    assert tap.state.get("bookmarks", {}).get(stream, {}).get("replication_key_value") is None
     assert "DO-NOT-LOG-BODY" not in str(failure.value) + caplog.text
 
 
