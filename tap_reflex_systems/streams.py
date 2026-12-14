@@ -1,4 +1,4 @@
-"""Shared transport for the eleven native datasets; business mapping belongs in ETL."""
+"""Shared transport for native datasets; business mapping belongs in ETL."""
 
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -35,6 +35,8 @@ class ReflexSystemsStream(RESTStream):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if self.name == "sales-order-receipts":
+            self.primary_keys = ["receipt_id"]
         self.requests_session.max_redirects = 0
         self._imported_at = None
         self._retry_after = 0.0

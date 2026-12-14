@@ -50,6 +50,7 @@ Omit `--state` only for an explicitly authorized initial sync. A target/orchestr
 | `supplier-article-codes` | Supplier/article references |
 | `sales-order-history` | Native historical order headers; label does not establish business direction |
 | `sales-order-line-history` | Native historical order lines; label does not establish business direction |
+| `sales-order-receipts` | Individual historical receipt lines, not order/article aggregates |
 | `goods-receipt-orders` | Native purchase/receiving headers |
 | `goods-receipt-lines` | Native purchase/receiving lines |
 | `stock` | Inventory quantities and source location fields |
@@ -67,7 +68,11 @@ Schedule selections according to the configured endpoint's refresh contract. Do 
 - `rows` contains schema-compatible objects with timezone-aware `updated_at`. `importedAt` must describe the successful source import and stay constant through a page chain. Refresh metadata is not a business placement/receipt date.
 - Schemas preserve native values and nullability; new fields or incompatible types fail before SDK projection. Update schemas and rediscover when the API changes. Null-only observed fields have no invented future type.
 - `order-lines.prijs` and `order-lines.inkoop_prijs` are nullable JSON numbers; extraction preserves source precision. Rediscover existing catalogs and select the new fields after upgrading.
-- Primary keys remain unset because API-wide uniqueness was not established. No deduplication, deletion reconciliation, joining, unit conversion or Optiply business mapping occurs here.
+- `sales-order-history.afboek_datum` and `goods-receipt-orders.placed_at` are nullable ISO dates. They remain empty until the publisher imports their source columns.
+- `sales-order-receipts` uses `receipt_id` as its primary key and `updated_at` for incremental extraction. Required source fields are `receipt_id`, `ord_reg`, `order_number`, `artikel_nummer`, `reg_aantal`, `weeg_datum` and `updated_at`. IDs remain strings; received quantity is a JSON number; the weighing date accepts null, text or an Excel serial. This new field contract comes from the provider's description and requires populated-source validation.
+- `ord_reg` references the original purchase line. The downstream receipt ETL consumes this stream; no deletion signal or order/article aggregation is invented. Pagination, empty imports and durable state use the shared transport below.
+- Other streams keep primary keys unset because API-wide uniqueness was not established. No deduplication, deletion reconciliation, joining, unit conversion or Optiply business mapping occurs here.
+- Rediscover and select the new receipt stream and date fields after upgrading. Existing stream bookmarks remain unchanged; an initially empty receipt dataset must not advance its bookmark to the run clock.
 
 ## State and reliability
 

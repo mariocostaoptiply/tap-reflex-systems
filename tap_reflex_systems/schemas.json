@@ -786,6 +786,10 @@
   "sales-order-history": {
     "type": "object",
     "properties": {
+      "afboek_datum": {
+        "type": ["null", "string"],
+        "format": "date"
+      },
       "debiteur": {
         "type": [
           "null",
@@ -854,6 +858,42 @@
     },
     "required": [
       "updated_at"
+    ],
+    "additionalProperties": false
+  },
+  "sales-order-receipts": {
+    "type": "object",
+    "properties": {
+      "receipt_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ord_reg": {
+        "type": "string",
+        "minLength": 1
+      },
+      "order_number": {
+        "type": "string",
+        "minLength": 1
+      },
+      "artikel_nummer": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reg_aantal": {
+        "type": "number"
+      },
+      "weeg_datum": {
+        "type": ["null", "string", "number"]
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "receipt_id", "ord_reg", "order_number", "artikel_nummer",
+      "reg_aantal", "weeg_datum", "updated_at"
     ],
     "additionalProperties": false
   },
@@ -1035,6 +1075,10 @@
           "null",
           "string"
         ]
+      },
+      "placed_at": {
+        "type": ["null", "string"],
+        "format": "date"
       },
       "referentie": {
         "type": [

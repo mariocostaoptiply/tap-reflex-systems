@@ -26,6 +26,7 @@ ROWS = {
     "supplier-article-codes": {"artikel_key": "0007", "crediteur_key": "0012", "code": "PACK-7", "round_purchase_price": "14,40"},
     "sales-order-history": {"order_number": "000091", "debiteur": "0012", "lever_datum": "2026-01-02"},
     "sales-order-line-history": {"order_number": "000091", "artikel_nummer": "0007", "reg_aantal": 2, "bedrag": 28.8},
+    "sales-order-receipts": {"receipt_id": "000091-1", "ord_reg": "000091-1", "order_number": "000091", "artikel_nummer": "0007", "reg_aantal": 1.5, "weeg_datum": "2026-01-02"},
     "goods-receipt-lines": {"ord_reg": "000091-1", "order_nummer": "000091", "artikel_nummer": "0007", "aantal": 2.5, "prijs": 14.4},
     "goods-receipt-orders": {"order_nummer": "000091", "debiteur": "0012", "lever_datum": "2026-01-02", "internal_order": None},
     "stock": {"plu_num": "0007", "warehouse": "A", "voorraad": 12},
@@ -124,6 +125,70 @@ def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, c
     assert records["order-lines"]["leverdatum"] is None
     assert (records["order-lines"]["prijs"], records["order-lines"]["inkoop_prijs"]) == prices
     assert all("updated_since" not in query for query in calls)
+
+
+@pytest.mark.parametrize("business_date", [None, "2026-01-02"])
+def test_purchase_business_dates_are_preserved(http, capsys, business_date):
+    fields = {"goods-receipt-orders": "placed_at", "sales-order-history": "afboek_datum"}
+    http(lambda request, query: response(request, page(request, [{
+        **ROWS[query["dataset"][0]], fields[query["dataset"][0]]: business_date,
+        "updated_at": CURSOR,
+    }])))
+    make_tap(selected=tuple(fields)).sync_all()
+    records = {m["stream"]: m["record"] for m in messages(capsys) if m["type"] == "RECORD"}
+    assert {name: records[name][field] for name, field in fields.items()} == dict.fromkeys(fields, business_date)
+
+
+def test_receipts_paginate_resume_and_preserve_an_empty_nightly_import(http, capsys):
+    stream = "sales-order-receipts"
+    later = "2026-01-01T10:00:02.000000Z"
+    rows = {
+        0: [{**ROWS[stream], "updated_at": CURSOR}],
+        1: [{**ROWS[stream], "receipt_id": "000091-2", "ord_reg": "000091-2", "updated_at": later}],
+    }
+    calls, _ = http(lambda request, query: response(request, page(
+        request, rows[int(query["offset"][0])], 1 if query["offset"] == ["0"] else None
+    )))
+    first = make_tap(selected=(stream,))
+    first.sync_all()
+    emitted = messages(capsys)
+    records = [m["record"] for m in emitted if m["type"] == "RECORD"]
+    assert [r["receipt_id"] for r in records] == ["000091-1", "000091-2"]
+    assert all(r["reg_aantal"] == 1.5 and r["weeg_datum"] == "2026-01-02" for r in records)
+    assert [query["offset"] for query in calls] == [["0"], ["1"]]
+    assert next(m for m in emitted if m["type"] == "SCHEMA")["key_properties"] == ["receipt_id"]
+    saved = deepcopy(first.state)
+    assert saved["bookmarks"][stream]["replication_key_value"] == later
+    calls, _ = http(lambda request, query: response(request, page(request, [], importedAt=None)))
+    empty = make_tap(selected=(stream,), state=saved)
+    empty.sync_all()
+    assert not [m for m in messages(capsys) if m["type"] == "RECORD"]
+    assert empty.state["bookmarks"][stream]["replication_key_value"] == later
+    assert calls[0]["updated_since"] == ["2026-01-01T10:00:01Z"]
+    http(lambda request, query: response(request, page(request, [
+        {**ROWS[stream], "reg_aantal": 2, "updated_at": "2026-01-01T10:00:03Z"}
+    ])))
+    resumed = make_tap(selected=(stream,), state=empty.state)
+    resumed.sync_all()
+    record = next(m["record"] for m in messages(capsys) if m["type"] == "RECORD")
+    assert record["receipt_id"] == "000091-1" and record["reg_aantal"] == 2
+    assert resumed.state["bookmarks"][stream]["replication_key_value"] == "2026-01-01T10:00:03.000000Z"
+
+
+@pytest.mark.parametrize("changes", [
+    {"receipt_id": None}, {"receipt_id": ""}, {"ord_reg": None},
+    {"reg_aantal": "2"}, {"weeg_datum": []},
+])
+def test_malformed_receipt_cannot_advance_state(http, changes):
+    stream = "sales-order-receipts"
+    saved = {"bookmarks": {stream: {"replication_key": "updated_at", "replication_key_value": CURSOR}}}
+    http(lambda request, query: response(request, page(request, [{
+        **ROWS[stream], **changes, "updated_at": "2026-01-01T12:00:00Z",
+    }])))
+    tap = make_tap(selected=(stream,), state=saved)
+    with pytest.raises(FatalAPIError):
+        tap.sync_all()
+    assert tap.state["bookmarks"][stream]["replication_key_value"] == CURSOR
 
 
 def test_pages_preserve_tied_unsorted_cursors_and_second_run_overlap(http, capsys):
