@@ -22,7 +22,7 @@ Copy `config.json.example` to an ignored local configuration. Never commit actua
 | `api_key` | Yes | Secret sent only in the `X-API-Key` header. |
 | `page_size` | No | Integer 1–1000; default 1000. |
 | `start_date` | No | Timezone-aware initial incremental timestamp. No initial filter when absent. |
-| `dataset_names` | No | Object mapping a Singer stream name to that installation's API dataset parameter. Defaults to identical names. |
+| `dataset_names` | No | Optional overrides mapping Singer stream names to API dataset parameters. The two product defaults are listed below; other streams use their own names. |
 
 Standard SDK environment names include `TAP_REFLEX_SYSTEMS_API_URL` and `TAP_REFLEX_SYSTEMS_API_KEY`. Supply secrets through the operator-managed environment or ignored local configuration, never visible command arguments. Tests use synthetic values only.
 
@@ -44,8 +44,8 @@ Omit `--state` only for an explicitly authorized initial sync. A target/orchestr
 
 | Singer stream | Expected source dataset shape |
 | --- | --- |
-| `assortment` | Inventory product catalogue |
-| `purchase-assortment` | Purchase article catalogue |
+| `assortment` | Inventory product catalogue; API dataset `hfs-assortement` |
+| `purchase-assortment` | Purchase article catalogue; API dataset `hfs-purchase-assortment` |
 | `suppliers` | Supplier records |
 | `supplier-article-codes` | Supplier/article references |
 | `sales-order-history` | Native historical order headers; label does not establish business direction |
@@ -57,7 +57,7 @@ Omit `--state` only for an explicitly authorized initial sync. A target/orchestr
 | `orders` | Sales order headers |
 | `order-lines` | Sales order lines |
 
-Use `dataset_names` when a server's API names differ. Only HTTP parameters and response-echo validation use aliases; Singer SCHEMA/RECORD/STATE continue using the neutral stream names. Keep installation-specific aliases outside this repository. Renamed stream IDs require rediscovery and deliberate migration of any existing catalog/bookmark keys; no state reset, compatibility shim or automatic migration is provided.
+The product API bindings above are built in, including when `dataset_names` is omitted or `{}`. Explicit `dataset_names` entries override those defaults. Only HTTP parameters and response-echo validation use API dataset aliases; Singer SCHEMA/RECORD/STATE continue using the neutral stream names, so these default bindings require no stream-ID or bookmark migration. Renamed stream IDs still require rediscovery and deliberate migration of existing catalog/bookmark keys; no state reset, compatibility shim or automatic migration is provided.
 
 Schedule selections according to the configured endpoint's refresh contract. Do not fetch more frequently than its publisher allows, and do not overlap jobs sharing a checkpoint. The tap neither schedules nor silently skips requested streams.
 

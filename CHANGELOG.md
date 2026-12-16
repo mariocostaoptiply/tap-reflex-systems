@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Accept nullable numeric `prijs` and `inkoop_prijs` on `order-lines` without rounding source prices.
+- Accept nullable `onderhoud_hier` on `supplier-article-codes` and preserve its source value.
+- Default product API requests to `hfs-assortement` and `hfs-purchase-assortment` while retaining `assortment` / `purchase-assortment` stream identities and optional dataset overrides.
 
 ## 0.1.0
 

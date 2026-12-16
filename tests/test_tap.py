@@ -103,6 +103,8 @@ def http(monkeypatch):
 @pytest.mark.parametrize("prices", [(3.337, 2.718), (0, 0), (None, None)])
 def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, capsys, prices):
     source_rows = {**ROWS, "order-lines": {**ROWS["order-lines"], "prijs": prices[0], "inkoop_prijs": prices[1]}}
+    source_rows["hfs-assortement"] = source_rows.pop("assortment")
+    source_rows["hfs-purchase-assortment"] = source_rows.pop("purchase-assortment")
     calls, _ = http(lambda request, query: response(request, page(request, [
         {**source_rows[query["dataset"][0]], "updated_at": CURSOR}
     ])))
@@ -112,7 +114,7 @@ def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, c
     schemas = {message["stream"]: message["schema"] for message in emitted if message["type"] == "SCHEMA"}
     records = {message["stream"]: message["record"] for message in emitted if message["type"] == "RECORD"}
     assert set(records) == set(ROWS)
-    assert {query["dataset"][0] for query in calls} == set(ROWS)
+    assert {query["dataset"][0] for query in calls} == set(source_rows)
     for name, record in records.items():
         jsonschema.validate(record, schemas[name])
     assert records["assortment"]["plu_num"] == "0007"
@@ -125,6 +127,17 @@ def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, c
     assert records["order-lines"]["leverdatum"] is None
     assert (records["order-lines"]["prijs"], records["order-lines"]["inkoop_prijs"]) == prices
     assert all("updated_since" not in query for query in calls)
+
+
+@pytest.mark.parametrize("maintenance", ["J", None])
+def test_supplier_article_maintenance_field_is_preserved(http, capsys, maintenance):
+    stream = "supplier-article-codes"
+    row = {**ROWS[stream], "onderhoud_hier": maintenance, "updated_at": CURSOR}
+    http(lambda request, query: response(request, page(request, [row])))
+    make_tap(selected=(stream,)).sync_all()
+    record = next(message["record"] for message in messages(capsys)
+                  if message["type"] == "RECORD" and message["stream"] == stream)
+    assert record["onderhoud_hier"] == maintenance
 
 
 @pytest.mark.parametrize("business_date", [None, "2026-01-02"])
@@ -593,25 +606,32 @@ def test_configured_endpoint_is_used_for_every_page(http):
     assert [query["offset"] for query in calls] == [["0"], ["1"]]
 
 
-def test_dataset_aliases_keep_singer_names_and_incremental_bookmarks(http, capsys):
-    aliases = {"assortment": "source-assortment", "purchase-assortment": "source-purchase-assortment"}
-    reverse = {value: key for key, value in aliases.items()}
+@pytest.mark.parametrize("aliases", [
+    None, {},
+    {"assortment": "source-assortment", "purchase-assortment": "source-purchase-assortment"},
+    {"assortment": "source-assortment"},
+])
+def test_dataset_aliases_keep_singer_names_and_incremental_bookmarks(http, capsys, aliases):
+    expected = {"assortment": "hfs-assortement", "purchase-assortment": "hfs-purchase-assortment"}
+    expected.update(aliases or {})
+    config = {} if aliases is None else {"dataset_names": aliases}
+    reverse = {value: key for key, value in expected.items()}
     def handler(request, query):
         return response(request, page(request, [
             {**ROWS[reverse[query["dataset"][0]]], "updated_at": CURSOR}
         ]))
     calls, _ = http(handler)
-    tap = make_tap(selected=tuple(aliases), config={"dataset_names": aliases})
+    tap = make_tap(selected=tuple(expected), config=config)
     tap.sync_all()
     records = {message["stream"]: message["record"] for message in messages(capsys)
                if message["type"] == "RECORD"}
-    assert set(records) == set(aliases)
+    assert set(records) == set(expected)
     assert records["assortment"]["plu_num"] == "0007"
-    assert {query["dataset"][0] for query in calls} == set(aliases.values())
+    assert {query["dataset"][0] for query in calls} == set(expected.values())
     saved = json.loads(json.dumps(tap.state))
     assert saved["bookmarks"]["assortment"]["replication_key_value"] == CURSOR
     calls, _ = http(handler)
-    make_tap(selected=tuple(aliases), state=saved, config={"dataset_names": aliases}).sync_all()
+    make_tap(selected=tuple(expected), state=saved, config=config).sync_all()
     assert all(query["updated_since"] == ["2026-01-01T09:59:59Z"] for query in calls)
 
 

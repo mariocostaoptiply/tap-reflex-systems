@@ -26,6 +26,12 @@ def utc_timestamp(value):
         raise FatalAPIError("Missing or invalid timezone-aware source timestamp.") from None
 
 
+_DEFAULT_DATASETS = {
+    "assortment": "hfs-assortement",
+    "purchase-assortment": "hfs-purchase-assortment",
+}
+
+
 class ReflexSystemsStream(RESTStream):
     path = ""
     primary_keys = []
@@ -55,7 +61,9 @@ class ReflexSystemsStream(RESTStream):
 
     @property
     def source_dataset(self):
-        return self.config.get("dataset_names", {}).get(self.name, self.name)
+        return self.config.get("dataset_names", {}).get(
+            self.name, _DEFAULT_DATASETS.get(self.name, self.name)
+        )
 
     @property
     def authenticator(self):

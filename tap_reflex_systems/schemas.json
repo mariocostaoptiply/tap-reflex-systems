@@ -767,6 +767,12 @@
           "string"
         ]
       },
+      "onderhoud_hier": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
       "round_purchase_price": {
         "type": [
           "null",
