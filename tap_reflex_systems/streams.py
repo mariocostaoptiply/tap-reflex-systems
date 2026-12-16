@@ -27,7 +27,7 @@ def utc_timestamp(value):
 
 
 _DEFAULT_DATASETS = {
-    "assortment": "hfs-assortement",
+    "assortment": "hfs-assortment",
     "purchase-assortment": "hfs-purchase-assortment",
 }
 

@@ -44,7 +44,7 @@ Omit `--state` only for an explicitly authorized initial sync. A target/orchestr
 
 | Singer stream | Expected source dataset shape |
 | --- | --- |
-| `assortment` | Inventory product catalogue; API dataset `hfs-assortement` |
+| `assortment` | Inventory product catalogue; API dataset `hfs-assortment` |
 | `purchase-assortment` | Purchase article catalogue; API dataset `hfs-purchase-assortment` |
 | `suppliers` | Supplier records |
 | `supplier-article-codes` | Supplier/article references |
@@ -66,8 +66,9 @@ Schedule selections according to the configured endpoint's refresh contract. Do 
 - GET the exact `api_url` with `dataset`, `limit`, `offset`, and optional `updated_since`.
 - Return an object containing matching `dataset`, integer `offset`/`limit`, `rows`, explicit `nextOffset`, and `importedAt`. `nextOffset: null` terminates; otherwise it must advance and accompany records. Short pages with continuation are followed.
 - `rows` contains schema-compatible objects with timezone-aware `updated_at`. `importedAt` must describe the successful source import and stay constant through a page chain. Refresh metadata is not a business placement/receipt date.
-- Schemas preserve native values and nullability; new fields or incompatible types fail before SDK projection. Update schemas and rediscover when the API changes. Null-only observed fields have no invented future type.
+- Schemas include source fields independently of whether the ETL maps them. Keep all fields selected to extract the complete source rows; deselected fields are intentionally excluded by the SDK. Native values and nullability are preserved, apart from UTC normalization of `updated_at`. New fields or incompatible types fail before SDK projection rather than being silently dropped; update schemas and rediscover when the API changes. Null-only observed fields have no invented future type.
 - `order-lines.prijs` and `order-lines.inkoop_prijs` are nullable JSON numbers; extraction preserves source precision. Rediscover existing catalogs and select the new fields after upgrading.
+- Product fields include `length` and `onderhoud_hier`; purchase articles also expose `groep`, `groep_naam`, `st_gw`, `tarra` and `vrij_veld_1`–`vrij_veld_5`. Both supplier streams expose `onderhoud_hier`. Rediscover and select these fields after upgrading; no ETL mapping is required to extract them.
 - `sales-order-history.afboek_datum` and `goods-receipt-orders.placed_at` are nullable ISO dates. They remain empty until the publisher imports their source columns.
 - `sales-order-receipts` uses `receipt_id` as its primary key and `updated_at` for incremental extraction. Required source fields are `receipt_id`, `ord_reg`, `order_number`, `artikel_nummer`, `reg_aantal`, `weeg_datum` and `updated_at`. IDs remain strings; received quantity is a JSON number; the weighing date accepts null, text or an Excel serial. This new field contract comes from the provider's description and requires populated-source validation.
 - `ord_reg` references the original purchase line. The downstream receipt ETL consumes this stream; no deletion signal or order/article aggregation is invented. Pagination, empty imports and durable state use the shared transport below.

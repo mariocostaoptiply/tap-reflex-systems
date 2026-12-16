@@ -74,6 +74,12 @@
           "string"
         ]
       },
+      "length": {
+        "type": [
+          "null",
+          "number"
+        ]
+      },
       "lokatie_alfa": {
         "type": [
           "null",
@@ -93,6 +99,12 @@
         ]
       },
       "naam_weeg": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "onderhoud_hier": {
         "type": [
           "null",
           "string"
@@ -309,6 +321,18 @@
           "string"
         ]
       },
+      "groep": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "groep_naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
       "inkoop_prijs": {
         "type": [
           "null",
@@ -381,6 +405,12 @@
           "string"
         ]
       },
+      "onderhoud_hier": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
       "plu_num": {
         "type": [
           "null",
@@ -394,6 +424,18 @@
         ]
       },
       "soort_verpakking": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "st_gw": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "tarra": {
         "type": [
           "null",
           "string"
@@ -433,7 +475,31 @@
           "string"
         ]
       },
+      "vrij_veld_1": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_2": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_3": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
       "vrij_veld_4": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "vrij_veld_5": {
         "type": [
           "null",
           "string"
@@ -665,6 +731,12 @@
         ]
       },
       "naam": {
+        "type": [
+          "null",
+          "string"
+        ]
+      },
+      "onderhoud_hier": {
         "type": [
           "null",
           "string"

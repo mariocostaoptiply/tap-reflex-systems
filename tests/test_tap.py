@@ -103,7 +103,7 @@ def http(monkeypatch):
 @pytest.mark.parametrize("prices", [(3.337, 2.718), (0, 0), (None, None)])
 def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, capsys, prices):
     source_rows = {**ROWS, "order-lines": {**ROWS["order-lines"], "prijs": prices[0], "inkoop_prijs": prices[1]}}
-    source_rows["hfs-assortement"] = source_rows.pop("assortment")
+    source_rows["hfs-assortment"] = source_rows.pop("assortment")
     source_rows["hfs-purchase-assortment"] = source_rows.pop("purchase-assortment")
     calls, _ = http(lambda request, query: response(request, page(request, [
         {**source_rows[query["dataset"][0]], "updated_at": CURSOR}
@@ -129,15 +129,25 @@ def test_sdk_pipeline_emits_all_native_datasets_without_business_casting(http, c
     assert all("updated_since" not in query for query in calls)
 
 
-@pytest.mark.parametrize("maintenance", ["J", None])
-def test_supplier_article_maintenance_field_is_preserved(http, capsys, maintenance):
-    stream = "supplier-article-codes"
-    row = {**ROWS[stream], "onderhoud_hier": maintenance, "updated_at": CURSOR}
+@pytest.mark.parametrize("stream, fields", [
+    ("assortment", {"length": 1.234, "onderhoud_hier": "J"}),
+    ("purchase-assortment", {
+        "groep": "10", "groep_naam": "Synthetic group", "onderhoud_hier": "J",
+        "st_gw": "ST", "tarra": "0,25", "vrij_veld_1": "A", "vrij_veld_2": "B",
+        "vrij_veld_3": "C", "vrij_veld_5": "E",
+    }),
+    ("suppliers", {"onderhoud_hier": "J"}),
+    ("supplier-article-codes", {"onderhoud_hier": "J"}),
+])
+@pytest.mark.parametrize("nullable", [False, True])
+def test_source_fields_unused_by_etl_are_preserved(http, capsys, stream, fields, nullable):
+    fields = dict.fromkeys(fields, None) if nullable else fields
+    row = {**ROWS[stream], **fields, "updated_at": CURSOR}
     http(lambda request, query: response(request, page(request, [row])))
     make_tap(selected=(stream,)).sync_all()
     record = next(message["record"] for message in messages(capsys)
                   if message["type"] == "RECORD" and message["stream"] == stream)
-    assert record["onderhoud_hier"] == maintenance
+    assert {field: record[field] for field in fields} == fields
 
 
 @pytest.mark.parametrize("business_date", [None, "2026-01-02"])
@@ -612,7 +622,7 @@ def test_configured_endpoint_is_used_for_every_page(http):
     {"assortment": "source-assortment"},
 ])
 def test_dataset_aliases_keep_singer_names_and_incremental_bookmarks(http, capsys, aliases):
-    expected = {"assortment": "hfs-assortement", "purchase-assortment": "hfs-purchase-assortment"}
+    expected = {"assortment": "hfs-assortment", "purchase-assortment": "hfs-purchase-assortment"}
     expected.update(aliases or {})
     config = {} if aliases is None else {"dataset_names": aliases}
     reverse = {value: key for key, value in expected.items()}
